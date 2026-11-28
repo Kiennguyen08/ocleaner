@@ -1,5 +1,11 @@
 # OCleaner
 
+```sh
+brew tap kiennguyen08/tap
+brew trust --tap kiennguyen08/tap
+brew install --cask ocleaner
+```
+
 A lightweight macOS menu bar cleaner, built in Swift with SwiftUI. It needs macOS 13 or later and has no third-party dependencies.
 
 ## What ships (v1 + v1.1)
@@ -37,3 +43,11 @@ The build is ad-hoc signed and not notarized, so macOS blocks the first launch o
 ## Full Disk Access
 
 macOS doesn't let an app request this in code. Open **System Settings › Privacy & Security › Full Disk Access**, add OCleaner, then press **Check again** in the panel.
+
+## Release
+
+```sh
+./scripts/release.sh 1.1.0
+```
+
+This bumps the version in `Info.plist`, builds the DMG, tags and pushes, creates the GitHub release, and updates the cask in [`Kiennguyen08/homebrew-tap`](https://github.com/Kiennguyen08/homebrew-tap). The tap checkout is expected at `../homebrew-tap`; set `TAP_DIR` if it lives elsewhere.
